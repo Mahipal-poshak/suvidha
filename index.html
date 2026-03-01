@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUVIDHA – Project Documentation</title>
+  <meta name="description" content="Official technical documentation for the SUVIDHA smart kiosk platform – a microservices-based citizen service system." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:       #1a56db;
+      --primary-dark:  #1045b8;
+      --primary-light: #e8f0fe;
+      --accent:        #0e9f6e;
+      --accent-light:  #e8f5ef;
+      --warn:          #c27803;
+      --warn-light:    #fef3c7;
+      --danger:        #c81e1e;
+      --danger-light:  #fde8e8;
+      --bg:            #f8fafc;
+      --surface:       #ffffff;
+      --border:        #e2e8f0;
+      --border-dark:   #cbd5e1;
+      --text:          #0f172a;
+      --text-secondary:#475569;
+      --text-muted:    #94a3b8;
+      --sidebar-width: 270px;
+      --header-height: 60px;
+      --radius:        8px;
+      --shadow-sm:     0 1px 3px rgba(0,0,0,.08);
+      --shadow:        0 4px 12px rgba(0,0,0,.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* ── TOP HEADER ── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--header-height);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; padding: 0 24px;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .header-logo {
+      display: flex; align-items: center; gap: 10px; text-decoration: none;
+    }
+    .logo-badge {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: linear-gradient(135deg, #1a56db 0%, #0e9f6e 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: 14px; letter-spacing: -.5px;
+    }
+    .logo-text { font-size: 17px; font-weight: 700; color: var(--text); }
+    .logo-version {
+      font-size: 11px; background: var(--primary-light); color: var(--primary);
+      padding: 2px 8px; border-radius: 20px; font-weight: 600; margin-left: 4px;
+    }
+    .header-spacer { flex: 1; }
+    .header-link {
+      font-size: 13px; color: var(--text-secondary); text-decoration: none;
+      padding: 6px 12px; border-radius: var(--radius); border: 1px solid var(--border);
+      transition: all .15s;
+    }
+    .header-link:hover { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+
+    /* ── LAYOUT ── */
+    .layout {
+      display: flex;
+      padding-top: var(--header-height);
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    aside {
+      position: fixed; top: var(--header-height); left: 0; bottom: 0;
+      width: var(--sidebar-width);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 20px 0 40px;
+    }
+    .sidebar-section { margin-bottom: 4px; }
+    .sidebar-label {
+      font-size: 11px; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--text-muted);
+      padding: 8px 20px 4px;
+    }
+    .sidebar-link {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 20px; font-size: 13.5px; font-weight: 500;
+      color: var(--text-secondary); text-decoration: none;
+      border-left: 3px solid transparent;
+      transition: all .15s;
+    }
+    .sidebar-link:hover { color: var(--primary); background: var(--primary-light); }
+    .sidebar-link.active { color: var(--primary); background: var(--primary-light); border-left-color: var(--primary); }
+    .sidebar-link svg { flex-shrink: 0; opacity: .7; }
+
+    /* ── MAIN CONTENT ── */
+    main {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      padding: 48px 60px;
+      max-width: calc(var(--sidebar-width) + 860px);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #1a56db 0%, #0f3cad 50%, #0e9f6e 100%);
+      border-radius: 14px;
+      padding: 48px 48px;
+      color: #fff;
+      margin-bottom: 48px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 240px; height: 240px;
+      background: rgba(255,255,255,.07);
+      border-radius: 50%;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,.2);
+      color: #fff;
+      font-size: 12px; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 4px 12px; border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: 34px; font-weight: 800; margin-bottom: 12px; line-height: 1.2; }
+    .hero p  { font-size: 16px; color: #fff; max-width: 540px; }
+    .hero-meta {
+      display: flex; gap: 24px; margin-top: 24px; flex-wrap: wrap;
+    }
+    .hero-chip {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.25); border: 1px solid rgba(255,255,255,.45);
+      border-radius: 8px; padding: 6px 14px;
+      font-size: 13px; font-weight: 600; color: #fff;
+    }
+
+    /* ── SECTIONS ── */
+    section { margin-bottom: 56px; }
+    .section-anchor { scroll-margin-top: calc(var(--header-height) + 20px); }
+
+    h2 {
+      font-size: 22px; font-weight: 700; color: var(--text);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px; margin-bottom: 20px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    h2 .h2-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--primary-light); color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+    }
+    h3 { font-size: 16px; font-weight: 700; margin: 24px 0 10px; color: var(--text); }
+    p  { color: var(--text-secondary); margin-bottom: 12px; }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px; margin-bottom: 16px;
+    }
+    .card-mini {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-mini-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .card-mini-sub  { font-size: 12px; color: var(--text-muted); }
+
+    /* ── SERVICE TABLE ── */
+    .service-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+    .service-table th {
+      text-align: left; font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .05em;
+      color: var(--text-muted); padding: 10px 14px;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+    }
+    .service-table td {
+      padding: 11px 14px; border-bottom: 1px solid var(--border);
+      font-size: 13.5px; color: var(--text-secondary);
+      vertical-align: middle;
+    }
+    .service-table tr:last-child td { border-bottom: none; }
+    .service-table tr:hover td { background: var(--bg); }
+    .service-table .name { font-weight: 600; color: var(--text); }
+    .port-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; font-weight: 500;
+      background: var(--primary-light); color: var(--primary);
+      padding: 2px 8px; border-radius: 4px;
+    }
+    .port-badge.green { background: var(--accent-light); color: var(--accent); }
+
+    /* ── CODE BLOCK ── */
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      font-size: 13px;
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1.65;
+      margin-bottom: 16px;
+      border: 1px solid #1e293b;
+    }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    pre code { background: none; color: inherit; padding: 0; }
+
+    /* ── CALLOUTS ── */
+    .callout {
+      border-radius: var(--radius); padding: 14px 18px;
+      margin-bottom: 16px; display: flex; gap: 12px;
+      font-size: 14px;
+    }
+    .callout.info    { background: var(--primary-light); border-left: 4px solid var(--primary); }
+    .callout.success { background: var(--accent-light);  border-left: 4px solid var(--accent);  }
+    .callout.warning { background: var(--warn-light);    border-left: 4px solid var(--warn);    }
+    .callout strong  { display: block; margin-bottom: 2px; }
+
+    /* ── ROUTE TABLE ── */
+    .route-table { width: 100%; border-collapse: collapse; }
+    .route-table th {
+      text-align: left; font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .05em;
+      color: var(--text-muted); padding: 10px 14px;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+    }
+    .route-table td {
+      padding: 10px 14px; border-bottom: 1px solid var(--border);
+      font-size: 13px; vertical-align: middle;
+    }
+    .route-table tr:last-child td { border-bottom: none; }
+    .method {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 4px; font-family: 'JetBrains Mono', monospace;
+    }
+    .method.get  { background: #dcfce7; color: #166534; }
+    .method.post { background: #dbeafe; color: #1e40af; }
+    .method.put  { background: #fef9c3; color: #713f12; }
+    .method.del  { background: #fee2e2; color: #991b1b; }
+
+    /* ── TECH STACK ── */
+    .tech-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .tech-chip {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 5px 14px;
+      font-size: 13px; font-weight: 500;
+    }
+    .tech-chip .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+    }
+
+    /* ── STEPS ── */
+    .steps { list-style: none; counter-reset: step-counter; }
+    .steps li {
+      counter-increment: step-counter;
+      display: flex; gap: 14px; margin-bottom: 16px; align-items: flex-start;
+    }
+    .steps li::before {
+      content: counter(step-counter);
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      background: var(--primary); color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      margin-top: 2px;
+    }
+    .steps li p { margin-bottom: 6px; }
+
+    /* ── ARCH DIAGRAM ── */
+    .arch-diagram {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      display: flex; flex-direction: column; align-items: center; gap: 0;
+      text-align: center; margin-bottom: 16px;
+    }
+    .arch-layer {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+    }
+    .arch-box {
+      background: var(--primary-light); color: var(--primary);
+      border: 1px solid #bfdbfe; border-radius: 8px;
+      padding: 8px 14px; font-size: 12.5px; font-weight: 600;
+    }
+    .arch-box.green { background: var(--accent-light); color: var(--accent); border-color: #6ee7b7; }
+    .arch-box.orange { background: var(--warn-light); color: var(--warn); border-color: #fcd34d; }
+    .arch-box.gray { background: var(--bg); color: var(--text-secondary); border-color: var(--border); }
+    .arch-box.large {
+      font-size: 14px; padding: 12px 24px;
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+    .arch-arrow {
+      color: var(--text-muted); font-size: 20px; margin: 6px 0;
+    }
+    .arch-label {
+      font-size: 11px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: .07em; color: var(--text-muted); margin-bottom: 8px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-left: var(--sidebar-width);
+      padding: 28px 60px;
+      border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--text-muted);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      aside { display: none; }
+      main, footer { margin-left: 0; padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="header-logo" href="#">
+    <div class="logo-badge">SV</div>
+    <span class="logo-text">SUVIDHA</span>
+  </a>
+  <span class="header-spacer"></span>
+  <a class="header-link" href="https://github.com/Creator-Mihir/suvidha-project" target="_blank">
+    ↗ GitHub Repository
+  </a>
+  <a class="header-link" href="https://suvidha-project-five.vercel.app" target="_blank">
+    ↗ Live Demo
+  </a>
+</header>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Getting Started</div>
+    <a class="sidebar-link active" href="#overview">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      Overview
+    </a>
+    <a class="sidebar-link" href="#tech-stack">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+      Tech Stack
+    </a>
+    <a class="sidebar-link" href="#setup">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+      Installation & Setup
+    </a>
+    <a class="sidebar-link" href="#kiosk-install">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+      Kiosk Installation
+    </a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-label">Architecture</div>
+    <a class="sidebar-link" href="#architecture">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      System Architecture
+    </a>
+    <a class="sidebar-link" href="#microservices">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      Microservices
+    </a>
+    <a class="sidebar-link" href="#api-gateway">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+      API Gateway
+    </a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-label">Frontend</div>
+    <a class="sidebar-link" href="#frontend">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      Frontend Structure
+    </a>
+    <a class="sidebar-link" href="#routes">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      Application Routes
+    </a>
+    <a class="sidebar-link" href="#i18n">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+      Internationalisation
+    </a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-label">Services</div>
+    <a class="sidebar-link" href="#service-auth">Auth Service</a>
+    <a class="sidebar-link" href="#service-citizen">Citizen Service</a>
+    <a class="sidebar-link" href="#service-utilities">Utility Services</a>
+    <a class="sidebar-link" href="#service-grievance">Grievance Service</a>
+    <a class="sidebar-link" href="#service-payment">Payment Service</a>
+    <a class="sidebar-link" href="#service-ai">Grok AI Service</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-label">Reference</div>
+    <a class="sidebar-link" href="#env">Environment Config</a>
+    <a class="sidebar-link" href="#contributing">Contributing</a>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">Official Documentation</div>
+    <h1>SUVIDHA Smart Kiosk Platform</h1>
+    <p>A full-stack, microservices-based citizen services system. Citizens can pay utility bills, file grievances, and interact with an AI assistant — all through a smart kiosk interface.</p>
+    <div class="hero-meta">
+      <div class="hero-chip">📦 11 Microservices</div>
+      <div class="hero-chip">⚛️ React + Vite Frontend</div>
+      <div class="hero-chip">🌐 4-Language i18n Support</div>
+      <div class="hero-chip">🤖 Grok AI Integration</div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section id="overview" class="section-anchor">
+    <h2><span class="h2-icon">📋</span> Project Overview</h2>
+    <p>
+      <strong>SUVIDHA</strong> (meaning "facility" or "convenience" in Hindi) is a smart kiosk platform designed to bring essential government and utility services to citizens at a single touch point. It is deployed live at
+      <a href="https://suvidha-project-five.vercel.app" target="_blank" style="color:var(--primary)">suvidha-project-five.vercel.app</a>.
+    </p>
+    <p>
+      The platform employs a <strong>microservices architecture</strong>, where each domain (electricity, water, gas, municipality, payments, grievances, authentication, notifications, and AI) is a fully independent Node.js service communicating through a central API Gateway.
+    </p>
+    <div class="callout info">
+      <span>ℹ️</span>
+      <div><strong>Repository:</strong> <a href="https://github.com/Creator-Mihir/suvidha-project" style="color:var(--primary)">github.com/Creator-Mihir/suvidha-project</a></div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card-mini">
+        <div class="card-mini-title">💧 Water Service</div>
+        <div class="card-mini-sub">Bill payment &amp; connection management</div>
+      </div>
+      <div class="card-mini">
+        <div class="card-mini-title">⚡ Electricity Service</div>
+        <div class="card-mini-sub">Billing, usage &amp; outage reporting</div>
+      </div>
+      <div class="card-mini">
+        <div class="card-mini-title">🔵 Gas Service</div>
+        <div class="card-mini-sub">Gas cylinder booking &amp; bill payment</div>
+      </div>
+      <div class="card-mini">
+        <div class="card-mini-title">🏛️ Municipality</div>
+        <div class="card-mini-sub">Property tax, certificates, local services</div>
+      </div>
+      <div class="card-mini">
+        <div class="card-mini-title">📢 Grievance</div>
+        <div class="card-mini-sub">File &amp; track public complaints</div>
+      </div>
+      <div class="card-mini">
+        <div class="card-mini-title">💳 Payment</div>
+        <div class="card-mini-sub">Unified payment processing gateway</div>
+      </div>
+      <div class="card-mini">
+        <div class="card-mini-title">🤖 Grok AI</div>
+        <div class="card-mini-sub">AI assistant for citizen queries</div>
+      </div>
+      <div class="card-mini">
+        <div class="card-mini-title">🔔 Notifications</div>
+        <div class="card-mini-sub">SMS/email alerts for transactions</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section id="tech-stack" class="section-anchor">
+    <h2><span class="h2-icon">🛠️</span> Technology Stack</h2>
+
+    <h3>Frontend</h3>
+    <div class="tech-grid">
+      <div class="tech-chip"><span class="dot" style="background:#61dafb"></span> React 18</div>
+      <div class="tech-chip"><span class="dot" style="background:#646cff"></span> Vite</div>
+      <div class="tech-chip"><span class="dot" style="background:#38bdf8"></span> Tailwind CSS</div>
+      <div class="tech-chip"><span class="dot" style="background:#f59e0b"></span> React Router v6</div>
+      <div class="tech-chip"><span class="dot" style="background:#10b981"></span> i18next</div>
+      <div class="tech-chip"><span class="dot" style="background:#6366f1"></span> ESLint</div>
+    </div>
+
+    <h3>Backend</h3>
+    <div class="tech-grid">
+      <div class="tech-chip"><span class="dot" style="background:#6dbe4b"></span> Node.js</div>
+      <div class="tech-chip"><span class="dot" style="background:#000"></span> Express.js</div>
+      <div class="tech-chip"><span class="dot" style="background:#336791"></span> PostgreSQL</div>
+      <div class="tech-chip"><span class="dot" style="background:#2496ed"></span> Docker</div>
+      <div class="tech-chip"><span class="dot" style="background:#f59e0b"></span> JWT Auth</div>
+      <div class="tech-chip"><span class="dot" style="background:#4b5563"></span> REST APIs</div>
+    </div>
+
+    <h3>AI &amp; Integrations</h3>
+    <div class="tech-grid">
+      <div class="tech-chip"><span class="dot" style="background:#4285f4"></span> Google Grok API</div>
+      <div class="tech-chip"><span class="dot" style="background:#0f9d58"></span> Vercel (Deploy)</div>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section id="setup" class="section-anchor">
+    <h2><span class="h2-icon">⚙️</span> Installation &amp; Setup</h2>
+    <div class="callout warning">
+      <span>⚠️</span>
+      <div><strong>Prerequisites:</strong> Node.js v18+, npm v9+, PostgreSQL v14+, and Docker (optional but recommended).</div>
+    </div>
+
+    <h3>1. Clone Repository</h3>
+    <pre><code>git clone https://github.com/Creator-Mihir/suvidha-project.git
+cd suvidha-project</code></pre>
+
+    <h3>2. Setup Backend Services</h3>
+    <ol class="steps">
+      <li><p>Navigate to the API Gateway and install dependencies:</p>
+        <pre><code>cd backend/api-gateway
+npm install</code></pre>
+      </li>
+      <li><p>Copy the environment file template and fill in your values:</p>
+        <pre><code>cp .env.example .env
+# Edit .env with your PostgreSQL credentials and service URLs</code></pre>
+      </li>
+      <li><p>Repeat <code>npm install</code> for each service inside <code>backend/services/</code>. Alternatively use Docker Compose from the backend folder:</p>
+        <pre><code>cd backend
+docker-compose up --build</code></pre>
+      </li>
+    </ol>
+
+    <h3>3. Setup Frontend</h3>
+    <pre><code>cd frontend
+npm install
+npm run dev          # starts dev server on http://localhost:5173</code></pre>
+
+    <h3>4. Production Build</h3>
+    <pre><code>cd frontend
+npm run build        # outputs to frontend/dist/</code></pre>
+
+    <div class="callout success">
+      <span>✅</span>
+      <div><strong>Live Demo</strong> is deployed on Vercel at <a href="https://suvidha-project-five.vercel.app" style="color:var(--accent)">suvidha-project-five.vercel.app</a></div>
+    </div>
+  </section>
+
+  <!-- KIOSK INSTALLATION -->
+  <section id="kiosk-install" class="section-anchor">
+    <h2><span class="h2-icon">🖥️</span> Kiosk Installation Guide</h2>
+    <p>This section describes how to deploy SUVIDHA on a <strong>physical kiosk machine</strong> (a dedicated public-facing terminal). The goal is a locked-down, full-screen, auto-starting experience that requires no manual interaction after power-on.</p>
+
+    <h3>Recommended Hardware</h3>
+    <div class="card-grid">
+      <div class="card-mini"><div class="card-mini-title">🖥️ Display</div><div class="card-mini-sub">10–21″ touch screen monitor (1920×1080 recommended)</div></div>
+      <div class="card-mini"><div class="card-mini-title">💻 Compute</div><div class="card-mini-sub">Intel i3 / Ryzen 3 or better · 4 GB RAM min · 64 GB SSD</div></div>
+      <div class="card-mini"><div class="card-mini-title">🌐 Network</div><div class="card-mini-sub">Wired Ethernet preferred; Wi-Fi 5 GHz fallback</div></div>
+      <div class="card-mini"><div class="card-mini-title">🔌 Power</div><div class="card-mini-sub">UPS backup recommended to handle outages gracefully</div></div>
+    </div>
+
+    <h3>Step 1 — Install Operating System</h3>
+    <p>Install <strong>Ubuntu 22.04 LTS</strong> (Server or Desktop) or <strong>Windows 10/11 LTSC</strong>. Ubuntu is recommended for kiosk deployments due to better lockdown support.</p>
+    <pre><code># Ubuntu — update system after fresh install
+sudo apt update &amp;&amp; sudo apt upgrade -y
+sudo apt install -y git curl nodejs npm postgresql docker.io</code></pre>
+
+    <h3>Step 2 — Clone &amp; Build the Application</h3>
+    <pre><code>git clone https://github.com/Creator-Mihir/suvidha-project.git /opt/suvidha
+cd /opt/suvidha
+
+# Build frontend
+cd frontend &amp;&amp; npm install &amp;&amp; npm run build
+
+# Copy built files to a static server location
+sudo cp -r dist/ /var/www/suvidha/</code></pre>
+
+    <h3>Step 3 — Start Backend Services</h3>
+    <pre><code>cd /opt/suvidha/backend
+
+# Option A: Docker Compose (recommended)
+sudo docker-compose up -d --build
+
+# Option B: Manual — start each service individually
+cd api-gateway &amp;&amp; npm install &amp;&amp; node src/index.js &amp;
+cd ../services/auth-service &amp;&amp; npm install &amp;&amp; node src/index.js &amp;
+# ... repeat for each service</code></pre>
+
+    <div class="callout info">
+      <span>ℹ️</span>
+      <div>Use <code>pm2</code> (<code>npm install -g pm2</code>) to manage all Node.js processes: <code>pm2 start ecosystem.config.js</code> and <code>pm2 startup</code> to persist across reboots.</div>
+    </div>
+
+    <h3>Step 4 — Serve the Frontend</h3>
+    <p>Use <strong>Nginx</strong> to serve the built React app over HTTP on localhost:</p>
+    <pre><code>sudo apt install -y nginx
+
+# /etc/nginx/sites-available/suvidha
+server {
+    listen 80;
+    root /var/www/suvidha;
+    index index.html;
+    location / { try_files $uri /index.html; }
+    location /api/ { proxy_pass http://localhost:3000/; }
+}
+
+sudo ln -s /etc/nginx/sites-available/suvidha /etc/nginx/sites-enabled/
+sudo systemctl restart nginx</code></pre>
+
+    <h3>Step 5 — Enable Kiosk Mode (Full-Screen Browser)</h3>
+    <p>Launch <strong>Chromium</strong> in kiosk mode so citizens see only the SUVIDHA interface, with no address bar or taskbar.</p>
+    <pre><code># Install Chromium
+sudo apt install -y chromium-browser
+
+# Launch command (add to autostart)
+chromium-browser \
+  --kiosk \
+  --noerrdialogs \
+  --disable-infobars \
+  --no-first-run \
+  --disable-session-crashed-bubble \
+  --disable-restore-session-state \
+  http://localhost</code></pre>
+
+    <h3>Step 6 — Auto-Start on Boot (Linux)</h3>
+    <p>Create a systemd service or use the desktop autostart directory:</p>
+    <pre><code># ~/.config/autostart/suvidha-kiosk.desktop
+[Desktop Entry]
+Type=Application
+Name=SUVIDHA Kiosk
+Exec=chromium-browser --kiosk --noerrdialogs http://localhost
+X-GNOME-Autostart-enabled=true</code></pre>
+    <p>Or for headless / minimal Ubuntu with Openbox:</p>
+    <pre><code># /etc/xdg/openbox/autostart
+chromium-browser --kiosk http://localhost &amp;</code></pre>
+
+    <h3>Step 7 — Touch Screen Calibration</h3>
+    <pre><code># Install calibration tool
+sudo apt install -y xinput-calibrator
+
+# Run calibration (follow on-screen prompts)
+xinput_calibrator
+
+# Write output to X11 config
+sudo nano /etc/X11/xorg.conf.d/99-calibration.conf</code></pre>
+
+    <h3>Step 8 — Disable Power-Save &amp; Screen Lock</h3>
+    <pre><code># Prevent screen from sleeping
+gsettings set org.gnome.desktop.screensaver lock-enabled false
+gsettings set org.gnome.desktop.session idle-delay 0
+
+# OR via xset (works on any X11 session)
+xset s off
+xset -dpms
+xset s noblank</code></pre>
+
+    <div class="callout warning">
+      <span>⚠️</span>
+      <div><strong>Network requirement:</strong> All backend services must be reachable from the kiosk. If running locally on the same machine, no external network is required after initial setup. For cloud-hosted backends, ensure a stable internet connection.</div>
+    </div>
+
+    <div class="callout success">
+      <span>✅</span>
+      <div><strong>Done!</strong> After reboot the kiosk should automatically boot into full-screen SUVIDHA, ready for citizen use.</div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section id="architecture" class="section-anchor">
+    <h2><span class="h2-icon">🏗️</span> System Architecture</h2>
+    <p>SUVIDHA uses a <strong>microservices architecture</strong>. Each capability is an independent Node.js process. All client requests pass through a single <strong>API Gateway</strong> that handles authentication, rate limiting, and request routing.</p>
+
+    <div class="arch-diagram">
+      <div class="arch-label">Client Layer</div>
+      <div class="arch-layer">
+        <div class="arch-box large">React Kiosk Frontend (Vite + Tailwind)</div>
+      </div>
+      <div class="arch-arrow">↕</div>
+      <div class="arch-label">Gateway Layer</div>
+      <div class="arch-layer">
+        <div class="arch-box large">API Gateway :3000 — JWT Validation · CORS · Routing</div>
+      </div>
+      <div class="arch-arrow">↕</div>
+      <div class="arch-label">Service Layer</div>
+      <div class="arch-layer">
+        <div class="arch-box">Auth :3001</div>
+        <div class="arch-box">Citizen :3002</div>
+        <div class="arch-box">Electricity :3003</div>
+        <div class="arch-box">Gas :3004</div>
+        <div class="arch-box">Water :3005</div>
+        <div class="arch-box green">Municipality :3006</div>
+        <div class="arch-box green">Payment :3007</div>
+        <div class="arch-box green">Grievance :3008</div>
+        <div class="arch-box orange">Notification :3009</div>
+        <div class="arch-box orange">Report :3010</div>
+        <div class="arch-box orange">Grok AI :5008</div>
+      </div>
+      <div class="arch-arrow">↕</div>
+      <div class="arch-label">Data Layer</div>
+      <div class="arch-layer">
+        <div class="arch-box gray">PostgreSQL Database</div>
+        <div class="arch-box gray">Google Grok API</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MICROSERVICES -->
+  <section id="microservices" class="section-anchor">
+    <h2><span class="h2-icon">🔧</span> Microservices Reference</h2>
+    <div class="card" style="padding:0; overflow:hidden;">
+      <table class="service-table">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Port</th>
+            <th>Responsibility</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="name">api-gateway</td><td><span class="port-badge">3000</span></td><td>Routes all requests; validates JWT; enforces CORS</td></tr>
+          <tr><td class="name">auth-service</td><td><span class="port-badge">3001</span></td><td>User registration, login, token issuance &amp; refresh</td></tr>
+          <tr><td class="name">citizen-service</td><td><span class="port-badge">3002</span></td><td>Citizen profile management &amp; KYC data</td></tr>
+          <tr><td class="name">electricity-service</td><td><span class="port-badge">3003</span></td><td>Electricity bill fetch, payment, usage history</td></tr>
+          <tr><td class="name">gas-service</td><td><span class="port-badge">3004</span></td><td>LPG cylinder booking, bill payments</td></tr>
+          <tr><td class="name">water-service</td><td><span class="port-badge">3005</span></td><td>Water bill management &amp; connection info</td></tr>
+          <tr><td class="name">municipality-service</td><td><span class="port-badge">3006</span></td><td>Property tax, local body certificates, sanitation</td></tr>
+          <tr><td class="name">payment-service</td><td><span class="port-badge">3007</span></td><td>Centralised payment processing across all services</td></tr>
+          <tr><td class="name">grievance-service</td><td><span class="port-badge">3008</span></td><td>Lodge, track and resolve citizen complaints</td></tr>
+          <tr><td class="name">notification-service</td><td><span class="port-badge">3009</span></td><td>SMS / email alerts for transactions &amp; status updates</td></tr>
+          <tr><td class="name">report-service</td><td><span class="port-badge">3010</span></td><td>Admin analytics and usage reports</td></tr>
+          <tr><td class="name">Grok-service</td><td><span class="port-badge green">5008</span></td><td>Google Grok AI chatbot for citizen assistance</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- API GATEWAY -->
+  <section id="api-gateway" class="section-anchor">
+    <h2><span class="h2-icon">🔀</span> API Gateway</h2>
+    <p>The API Gateway is the single entry point for all client requests. It is an Express.js application running on port <code>3000</code>.</p>
+
+    <h3>Responsibilities</h3>
+    <ul style="padding-left:20px; color:var(--text-secondary); margin-bottom:16px;">
+      <li style="margin-bottom:6px;">JWT token validation on protected routes</li>
+      <li style="margin-bottom:6px;">CORS policy enforcement (configurable via <code>ALLOWED_ORIGINS</code>)</li>
+      <li style="margin-bottom:6px;">Proxying requests to the appropriate downstream microservice</li>
+      <li style="margin-bottom:6px;">Centralised error handling and response formatting</li>
+    </ul>
+
+    <h3>Sample API Routes (via Gateway)</h3>
+    <div class="card" style="padding:0; overflow:hidden;">
+      <table class="route-table">
+        <thead>
+          <tr><th>Method</th><th>Path</th><th>Target Service</th><th>Auth?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="method post">POST</span></td><td><code>/api/auth/login</code></td><td>auth-service</td><td>No</td></tr>
+          <tr><td><span class="method post">POST</span></td><td><code>/api/auth/register</code></td><td>auth-service</td><td>No</td></tr>
+          <tr><td><span class="method get">GET</span></td><td><code>/api/citizen/profile</code></td><td>citizen-service</td><td>Yes</td></tr>
+          <tr><td><span class="method get">GET</span></td><td><code>/api/electricity/bill</code></td><td>electricity-service</td><td>Yes</td></tr>
+          <tr><td><span class="method post">POST</span></td><td><code>/api/payment/process</code></td><td>payment-service</td><td>Yes</td></tr>
+          <tr><td><span class="method get">GET</span></td><td><code>/api/water/bill</code></td><td>water-service</td><td>Yes</td></tr>
+          <tr><td><span class="method post">POST</span></td><td><code>/api/gas/book</code></td><td>gas-service</td><td>Yes</td></tr>
+          <tr><td><span class="method post">POST</span></td><td><code>/api/grievance/lodge</code></td><td>grievance-service</td><td>Yes</td></tr>
+          <tr><td><span class="method get">GET</span></td><td><code>/api/municipality/tax</code></td><td>municipality-service</td><td>Yes</td></tr>
+          <tr><td><span class="method post">POST</span></td><td><code>/api/ai/query</code></td><td>Grok-service</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FRONTEND STRUCTURE -->
+  <section id="frontend" class="section-anchor">
+    <h2><span class="h2-icon">⚛️</span> Frontend Structure</h2>
+    <p>The frontend is built with <strong>React 18</strong>, <strong>Vite</strong>, and <strong>Tailwind CSS</strong>. It is deployed on Vercel.</p>
+
+    <pre><code>frontend/
+├── index.html
+├── vite.config.js
+├── tailwind.config.js
+├── postcss.config.js
+└── src/
+    ├── App.jsx            # Root router &amp; layout
+    ├── main.jsx           # React app entry point
+    ├── i18n.js            # Internationalisation setup
+    ├── index.css          # Global styles
+    ├── assets/            # Static images &amp; icons
+    ├── components/        # Shared UI components
+    │   └── KioskUI/
+    │       └── SuvidhaAI.jsx  # Floating AI assistant
+    ├── pages/             # Route-level page components
+    │   ├── Welcome.jsx
+    │   ├── Login.jsx
+    │   ├── Dashboard.jsx
+    │   ├── WelcomeSetup.jsx
+    │   ├── AdminLogin.jsx
+    │   ├── AdminDashboard.jsx
+    │   ├── water/Water.jsx
+    │   ├── Electricity/Electricity.jsx
+    │   ├── gas/Gas.jsx
+    │   ├── Municipality/Municipality.jsx
+    │   └── Admin/
+    │       ├── ElectricityAdmin.jsx
+    │       ├── GasAdmin.jsx
+    │       ├── MunicipalityAdmin.jsx
+    │       └── SuperAdmin.jsx
+    ├── locales/           # Translation JSON files
+    │   ├── en/  hi/  gu/  mr/
+    └── services/          # API client helper functions</code></pre>
+  </section>
+
+  <!-- ROUTES -->
+  <section id="routes" class="section-anchor">
+    <h2><span class="h2-icon">🗺️</span> Application Routes</h2>
+    <div class="card" style="padding:0; overflow:hidden;">
+      <table class="route-table">
+        <thead>
+          <tr><th>Route</th><th>Component</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>/</code></td><td>Welcome</td><td>Landing / splash screen with language selection</td></tr>
+          <tr><td><code>/login</code></td><td>Login</td><td>Citizen authentication (phone + OTP or password)</td></tr>
+          <tr><td><code>/dashboard</code></td><td>Dashboard</td><td>Citizen home screen — service tiles</td></tr>
+          <tr><td><code>/water</code></td><td>Water</td><td>Water service portal</td></tr>
+          <tr><td><code>/electricity</code></td><td>Electricity</td><td>Electricity service portal</td></tr>
+          <tr><td><code>/gas</code></td><td>GasServicesKiosk</td><td>Gas service &amp; booking portal</td></tr>
+          <tr><td><code>/municipality</code></td><td>Municipality</td><td>Municipal services portal</td></tr>
+          <tr><td><code>/welcome-setup</code></td><td>WelcomeSetup</td><td>First-time kiosk configuration</td></tr>
+          <tr><td><code>/Adminlogin</code></td><td>AdminLogin</td><td>Administrator sign-in</td></tr>
+          <tr><td><code>/admin/dashboard</code></td><td>AdminDashboard</td><td>Admin overview &amp; stats</td></tr>
+          <tr><td><code>/admin/electricity</code></td><td>ElectricityAdmin</td><td>Manage electricity records</td></tr>
+          <tr><td><code>/admin/gas</code></td><td>GasAdmin</td><td>Manage gas bookings</td></tr>
+          <tr><td><code>/admin/municipality</code></td><td>MunicipalityAdmin</td><td>Manage municipal data</td></tr>
+          <tr><td><code>/admin/super</code></td><td>SuperAdmin</td><td>Super-admin control panel</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- I18N -->
+  <section id="i18n" class="section-anchor">
+    <h2><span class="h2-icon">🌐</span> Internationalisation (i18n)</h2>
+    <p>SUVIDHA supports <strong>four languages</strong> using <code>i18next</code> and <code>react-i18next</code>. The selected language is persisted in <code>localStorage</code> under the key <code>lang</code>.</p>
+
+    <div class="card-grid">
+      <div class="card-mini"><div class="card-mini-title">🇬🇧 English</div><div class="card-mini-sub">Code: <code>en</code></div></div>
+      <div class="card-mini"><div class="card-mini-title">🇮🇳 Hindi</div><div class="card-mini-sub">Code: <code>hi</code></div></div>
+      <div class="card-mini"><div class="card-mini-title">🇮🇳 Gujarati</div><div class="card-mini-sub">Code: <code>gu</code></div></div>
+      <div class="card-mini"><div class="card-mini-title">🇮🇳 Marathi</div><div class="card-mini-sub">Code: <code>mr</code></div></div>
+    </div>
+
+    <p>Translation namespaces are split by feature module:</p>
+    <pre><code>src/locales/
+├── en/
+│   ├── login.json       # Login page strings
+│   ├── dashboard.json   # Dashboard strings
+│   ├── electricity.json # Electricity module
+│   ├── gas.json         # Gas module
+│   ├── water.json       # Water module
+│   ├── municipality.json# Municipality module
+│   ├── welcome.json     # Welcome screen
+│   └── common.json      # Shared / global strings
+├── hi/  gu/  mr/        # Same structure for each language</code></pre>
+  </section>
+
+  <!-- AUTH SERVICE -->
+  <section id="service-auth" class="section-anchor">
+    <h2><span class="h2-icon">🔐</span> Auth Service</h2>
+    <p>Handles all authentication and authorisation for citizens and admins. Issues <strong>JWT tokens</strong> that are validated by the API Gateway on every protected request.</p>
+    <div class="card">
+      <h3 style="margin-top:0">Key Endpoints</h3>
+      <table class="route-table" style="margin-bottom:0">
+        <thead><tr><th>Method</th><th>Route</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="method post">POST</span></td><td><code>/auth/register</code></td><td>Register a new citizen account</td></tr>
+          <tr><td><span class="method post">POST</span></td><td><code>/auth/login</code></td><td>Login and receive access &amp; refresh tokens</td></tr>
+          <tr><td><span class="method post">POST</span></td><td><code>/auth/refresh</code></td><td>Refresh access token using refresh token</td></tr>
+          <tr><td><span class="method post">POST</span></td><td><code>/auth/logout</code></td><td>Invalidate current session</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CITIZEN SERVICE -->
+  <section id="service-citizen" class="section-anchor">
+    <h2><span class="h2-icon">👤</span> Citizen Service</h2>
+    <p>Manages citizen profiles, KYC (Know Your Customer) data, and Aadhaar/ID-linked information. Provides a unified view of a citizen's service subscriptions.</p>
+    <div class="card">
+      <h3 style="margin-top:0">Key Endpoints</h3>
+      <table class="route-table" style="margin-bottom:0">
+        <thead><tr><th>Method</th><th>Route</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="method get">GET</span></td><td><code>/citizen/profile</code></td><td>Fetch authenticated citizen's profile</td></tr>
+          <tr><td><span class="method put">PUT</span></td><td><code>/citizen/profile</code></td><td>Update profile details</td></tr>
+          <tr><td><span class="method get">GET</span></td><td><code>/citizen/services</code></td><td>List all services linked to citizen</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- UTILITY SERVICES -->
+  <section id="service-utilities" class="section-anchor">
+    <h2><span class="h2-icon">🏭</span> Utility Services</h2>
+    <p>Three independent services handle the core utility domains — <strong>Electricity</strong>, <strong>Gas</strong>, and <strong>Water</strong>. Each follows the same pattern: fetch bill → view usage history → initiate payment via the Payment Service.</p>
+
+    <h3>Electricity Service · Port 3003</h3>
+    <div class="card">
+      <table class="route-table" style="margin-bottom:0">
+        <thead><tr><th>Method</th><th>Route</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="method get">GET</span></td><td><code>/electricity/bill</code></td><td>Fetch current electricity bill</td></tr>
+          <tr><td><span class="method get">GET</span></td><td><code>/electricity/history</code></td><td>View payment history</td></tr>
+          <tr><td><span class="method post">POST</span></td><td><code>/electricity/report</code></td><td>Report outage or meter fault</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Gas Service · Port 3004</h3>
+    <div class="card">
+      <table class="route-table" style="margin-bottom:0">
+        <thead><tr><th>Method</th><th>Route</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="method get">GET</span></td><td><code>/gas/bill</code></td><td>Fetch gas bill</td></tr>
+          <tr><td><span class="method post">POST</span></td><td><code>/gas/book</code></td><td>Book a new LPG cylinder</td></tr>
+          <tr><td><span class="method get">GET</span></td><td><code>/gas/bookings</code></td><td>List past cylinder bookings</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Water Service · Port 3005</h3>
+    <div class="card">
+      <table class="route-table" style="margin-bottom:0">
+        <thead><tr><th>Method</th><th>Route</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="method get">GET</span></td><td><code>/water/bill</code></td><td>Fetch water bill</td></tr>
+          <tr><td><span class="method get">GET</span></td><td><code>/water/connection</code></td><td>View connection details</td></tr>
+          <tr><td><span class="method post">POST</span></td><td><code>/water/complaint</code></td><td>Report supply issue</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- GRIEVANCE -->
+  <section id="service-grievance" class="section-anchor">
+    <h2><span class="h2-icon">📢</span> Grievance Service</h2>
+    <p>Allows citizens to file, track, and escalate complaints against any government department or utility provider. Each grievance is given a unique tracking ID.</p>
+    <div class="card">
+      <table class="route-table" style="margin-bottom:0">
+        <thead><tr><th>Method</th><th>Route</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="method post">POST</span></td><td><code>/grievance/lodge</code></td><td>Submit a new grievance</td></tr>
+          <tr><td><span class="method get">GET</span></td><td><code>/grievance/:id</code></td><td>Track grievance status by ID</td></tr>
+          <tr><td><span class="method get">GET</span></td><td><code>/grievance/mine</code></td><td>List all grievances filed by the citizen</td></tr>
+          <tr><td><span class="method put">PUT</span></td><td><code>/grievance/:id/close</code></td><td>Mark grievance as resolved</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PAYMENT -->
+  <section id="service-payment" class="section-anchor">
+    <h2><span class="h2-icon">💳</span> Payment Service</h2>
+    <p>Centralised payment hub that processes transactions for all utilities. Supports multiple payment modes and maintains a complete transaction log.</p>
+    <div class="card">
+      <table class="route-table" style="margin-bottom:0">
+        <thead><tr><th>Method</th><th>Route</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="method post">POST</span></td><td><code>/payment/process</code></td><td>Initiate a payment for any service</td></tr>
+          <tr><td><span class="method get">GET</span></td><td><code>/payment/:txn_id</code></td><td>Get transaction details</td></tr>
+          <tr><td><span class="method get">GET</span></td><td><code>/payment/history</code></td><td>All payments by the citizen</td></tr>
+          <tr><td><span class="method post">POST</span></td><td><code>/payment/refund</code></td><td>Request a refund for a failed transaction</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Grok AI -->
+  <section id="service-ai" class="section-anchor">
+    <h2><span class="h2-icon">🤖</span> Grok AI Service</h2>
+    <p>An AI-powered assistant (<code>SuvidhaAI</code>) integrated globally into the kiosk frontend. Powered by <strong>Google Grok API</strong>, it helps citizens navigate services, answer FAQs, and troubleshoot issues — available in all four supported languages.</p>
+    <pre><code># Grok service runs on a dedicated port
+Grok_SERVICE_URL=http://localhost:5008</code></pre>
+    <div class="callout info">
+      <span>ℹ️</span>
+      <div>The <code>SuvidhaAI</code> component is rendered globally in <code>App.jsx</code> outside the route tree, making it persistently available on every page of the kiosk application.</div>
+    </div>
+  </section>
+
+  <!-- ENV -->
+  <section id="env" class="section-anchor">
+    <h2><span class="h2-icon">🔑</span> Environment Configuration</h2>
+    <p>Copy <code>backend/api-gateway/.env.example</code> to <code>.env</code> and configure the required values:</p>
+    <pre><code># API Gateway Configuration
+PORT=3000
+NODE_ENV=development
+JWT_SECRET=your_super_secret_jwt_key
+
+# Microservice URLs
+AUTH_SERVICE_URL=http://localhost:3001
+CITIZEN_SERVICE_URL=http://localhost:3002
+ELECTRICITY_SERVICE_URL=http://localhost:3003
+GAS_SERVICE_URL=http://localhost:3004
+WATER_SERVICE_URL=http://localhost:3005
+MUNICIPALITY_SERVICE_URL=http://localhost:3006
+PAYMENT_SERVICE_URL=http://localhost:3007
+GRIEVANCE_SERVICE_URL=http://localhost:3008
+NOTIFICATION_SERVICE_URL=http://localhost:3009
+REPORT_SERVICE_URL=http://localhost:3010
+Grok_SERVICE_URL=http://localhost:5008
+
+# CORS — comma-separated allowed origins
+ALLOWED_ORIGINS=http://localhost:5173</code></pre>
+    <div class="callout warning">
+      <span>⚠️</span>
+      <div><strong>Never commit your actual <code>.env</code> file.</strong> The <code>.gitignore</code> already excludes it. Always use <code>.env.example</code> as the template.</div>
+    </div>
+
+    <h3>Frontend Environment (Vite)</h3>
+    <p>Create <code>frontend/.env</code> and add:</p>
+    <pre><code>VITE_API_BASE_URL=http://localhost:3000/api</code></pre>
+  </section>
+
+  <!-- CONTRIBUTING -->
+  <section id="contributing" class="section-anchor">
+    <h2><span class="h2-icon">🤝</span> Contributing</h2>
+    <ol class="steps">
+      <li><p>Fork the repository on GitHub.</p></li>
+      <li><p>Create a feature branch: <code>git checkout -b feature/my-feature</code></p></li>
+      <li><p>Commit your changes with a descriptive message: <code>git commit -m "feat: add grievance export"</code></p></li>
+      <li><p>Push to your fork: <code>git push origin feature/my-feature</code></p></li>
+      <li><p>Open a Pull Request against the <code>main</code> branch with a clear description of the change.</p></li>
+    </ol>
+
+    <h3>Code Style</h3>
+    <ul style="padding-left:20px; color:var(--text-secondary);">
+      <li style="margin-bottom:6px;">Frontend: Follow the ESLint rules defined in <code>frontend/eslint.config.js</code></li>
+      <li style="margin-bottom:6px;">Use meaningful component and variable names</li>
+      <li style="margin-bottom:6px;">Keep translations in sync across all four locale files</li>
+      <li style="margin-bottom:6px;">Each microservice should remain self-contained and independently deployable</li>
+    </ul>
+  </section>
+
+</main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 SUVIDHA Project · Creator-Mihir · All rights reserved.</span>
+  <span>
+    <a href="https://github.com/Creator-Mihir/suvidha-project" target="_blank">GitHub</a> ·
+    <a href="https://suvidha-project-five.vercel.app" target="_blank">Live Demo</a>
+  </span>
+</footer>
+
+<script>
+  // Highlight active sidebar link on scroll
+  const links = document.querySelectorAll('.sidebar-link[href^="#"]');
+  const sections = [...links].map(l => document.querySelector(l.getAttribute('href')));
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = [...links].find(l => l.getAttribute('href') === '#' + entry.target.id);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: `-${60 + 20}px 0px -60% 0px` });
+
+  sections.forEach(s => s && observer.observe(s));
+</script>
+</body>
+</html>
